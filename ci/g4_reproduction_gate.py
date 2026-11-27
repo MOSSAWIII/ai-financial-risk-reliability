@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 import math
+import subprocess
 import sys
 import tempfile
 from datetime import date, datetime, timezone
@@ -98,6 +99,8 @@ def run(archive: Path) -> dict[str, Any]:
     report: dict[str, Any] = {
         "schema_version": "g4-local-reproduction-1.0",
         "checked_at_utc": datetime.now(timezone.utc).isoformat(),
+        "gate_sha256": sha256(Path(__file__)),
+        "governance_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT).decode().strip(),
         "frozen_branch_commit": G4_BASE,
         "frozen_transition_sha256": EXPECTED["transitions_sha256"],
         "performance_comparison_performed": False,
