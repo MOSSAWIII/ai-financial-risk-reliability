@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ai-financial-risk-reliability:governance:protocol:v1",
+  "title": "Scientific protocol record v1",
+  "description": "Contrat pour un nouveau protocole ou un successeur explicite. Ne s'applique pas rétroactivement aux fichiers gelés.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "protocol_id", "version", "study", "title", "question",
+    "registration_timing", "scientific_status", "decision_unit", "temporal_contract",
+    "inputs", "comparators", "primary_outcome", "decision_rule", "stop_rules",
+    "interpretation_limits", "provenance"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "protocol_id": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "minLength": 1 },
+    "study": { "enum": ["FORECAST_RELIABILITY", "SEQUENTIAL_FINANCIAL_DECISIONS"] },
+    "title": { "type": "string", "minLength": 1 },
+    "question": { "type": "string", "minLength": 1 },
+    "hypotheses": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "registration_timing": { "enum": ["PRE_RESULT_LOCKED", "RETROSPECTIVE_LOCKED", "POST_HOC", "EXPLORATORY"] },
+    "scientific_status": { "enum": ["DRAFT", "FROZEN", "SUPERSEDED"] },
+    "decision_unit": { "type": "string", "minLength": 1 },
+    "temporal_contract": {
+      "type": "object", "additionalProperties": false,
+      "required": ["decision_time", "information_cutoff", "outcome_start", "outcome_end", "split_or_holdout_rule"],
+      "properties": {
+        "decision_time": { "type": "string", "minLength": 1 },
+        "information_cutoff": { "type": "string", "minLength": 1 },
+        "outcome_start": { "type": "string", "minLength": 1 },
+        "outcome_end": { "type": "string", "minLength": 1 },
+        "split_or_holdout_rule": { "type": "string", "minLength": 1 }
+      }
+    },
+    "inputs": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["source_id", "manifest_ref", "fingerprint", "availability_at_decision"],
+        "properties": {
+          "source_id": { "type": "string", "minLength": 1 },
+          "manifest_ref": { "type": "string", "minLength": 1 },
+          "fingerprint": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+          "availability_at_decision": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "comparators": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "primary_outcome": { "type": "string", "minLength": 1 },
+    "decision_rule": { "type": "string", "minLength": 1 },
+    "stop_rules": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "interpretation_limits": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "provenance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["frozen_at_utc", "git_commit", "sha256", "supersedes"],
+      "properties": {
+        "frozen_at_utc": { "type": ["string", "null"], "format": "date-time" },
+        "git_commit": { "type": ["string", "null"], "pattern": "^[0-9a-f]{40}$" },
+        "sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+        "supersedes": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true }
+      }
+    }
+  }
+}

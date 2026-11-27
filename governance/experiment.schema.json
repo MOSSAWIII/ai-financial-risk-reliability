@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ai-financial-risk-reliability:governance:experiment:v1",
+  "title": "Scientific experiment record v1",
+  "description": "Contrat pour un nouvel enregistrement d'exécution ou de blocage ; ne requalifie pas les expériences historiques.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "experiment_id", "protocol_ref", "kind", "lifecycle_status",
+    "registration_timing", "source_commit", "input_fingerprints",
+    "output_fingerprints", "checks", "findings", "interpretation_scope",
+    "limitations", "supersedes"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "experiment_id": { "type": "string", "minLength": 1 },
+    "protocol_ref": { "type": "string", "minLength": 1 },
+    "kind": { "enum": ["DATA_AUDIT", "EXPLORATORY_ANALYSIS", "SYNTHETIC_STRUCTURAL", "HISTORICAL_COMPARISON", "DOCUMENTARY_GATE", "TECHNICAL_VALIDATION"] },
+    "lifecycle_status": { "enum": ["EXECUTED", "BLOCKED", "CLOSED", "SUPERSEDED"] },
+    "registration_timing": { "enum": ["PRE_RESULT_LOCKED", "RETROSPECTIVE_LOCKED", "POST_HOC", "EXPLORATORY", "UNKNOWN"] },
+    "source_commit": { "type": ["string", "null"], "pattern": "^[0-9a-f]{40}$" },
+    "input_fingerprints": { "$ref": "#/$defs/fingerprints" },
+    "output_fingerprints": { "$ref": "#/$defs/fingerprints" },
+    "checks": {
+      "type": "object", "additionalProperties": false,
+      "required": ["technical", "computational_reproduction", "scientific_interpretation"],
+      "properties": {
+        "technical": { "$ref": "#/$defs/check" },
+        "computational_reproduction": { "$ref": "#/$defs/check" },
+        "scientific_interpretation": { "$ref": "#/$defs/check" }
+      }
+    },
+    "findings": {
+      "type": "array", "minItems": 1,
+      "description": "Une ligne par contraste ou question ; permet un critère primaire positif et un contrôle négatif dans la même expérience.",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["claim_id", "contrast_or_question", "original_verdict", "result_type", "evidence_ref", "interpretation"],
+        "properties": {
+          "claim_id": { "type": "string", "minLength": 1 },
+          "contrast_or_question": { "type": "string", "minLength": 1 },
+          "original_verdict": { "type": ["string", "null"] },
+          "result_type": { "enum": ["POSITIVE", "NEGATIVE", "INCONCLUSIVE", "DOCUMENTARY_BLOCK", "TECHNICAL_ONLY", "NOT_EVALUATED"] },
+          "evidence_ref": { "type": "string", "minLength": 1 },
+          "interpretation": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "interpretation_scope": { "type": "string", "minLength": 1 },
+    "limitations": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "supersedes": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true }
+  },
+  "$defs": {
+    "fingerprints": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["ref", "sha256"],
+        "properties": {
+          "ref": { "type": "string", "minLength": 1 },
+          "sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    },
+    "check": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "evidence_ref"],
+      "properties": {
+        "status": { "enum": ["PASS", "FAIL", "NOT_ASSESSED", "BLOCKED"] },
+        "evidence_ref": { "type": ["string", "null"] }
+      }
+    }
+  }
+}
