@@ -1,0 +1,38 @@
+{
+  "assets_are_fictitious": true,
+  "controls_pass": true,
+  "dynamic_expected_log_wealth": 0.02101693363030389,
+  "dynamic_initial_action": [
+    0.25,
+    0.5,
+    0.25,
+    0.0
+  ],
+  "historical_market_data_used": false,
+  "historical_policy_comparison_performed": false,
+  "horizon": 3,
+  "horizon_one_gap": 0.0,
+  "initial_regime": "ON",
+  "initial_remaining_budget": 0.5,
+  "initial_weights": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+  ],
+  "kind": "SYNTHETIC_STRUCTURAL",
+  "myopic_expected_log_wealth": 0.02101693363030389,
+  "myopic_initial_action": [
+    0.25,
+    0.5,
+    0.25,
+    0.0
+  ],
+  "primary_gap": 0.0,
+  "protocol_id": "G4-STRUCTURAL-ORACLE-MYOPIC-001",
+  "rl_training_performed": false,
+  "schema_version": "g4-oracle-myopic-synthetic-1.0",
+  "source_commit": "85d906db459e8d3a9d17baab254f199f63f14ec2",
+  "verdict": "NEGATIVE",
+  "zero_budget_gap": 0.0
+}

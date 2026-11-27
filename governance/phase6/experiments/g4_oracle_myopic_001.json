@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "G4-STRUCTURAL-ORACLE-MYOPIC-001",
+  "protocol_ref": "governance/protocols/g4_oracle_myopic_synthetic.json@85d906db459e8d3a9d17baab254f199f63f14ec2",
+  "kind": "SYNTHETIC_STRUCTURAL",
+  "lifecycle_status": "EXECUTED",
+  "registration_timing": "PRE_RESULT_LOCKED",
+  "source_commit": "85d906db459e8d3a9d17baab254f199f63f14ec2",
+  "input_fingerprints": [
+    {"ref": "governance/protocols/g4_oracle_myopic_synthetic.json at source commit", "sha256": "61ffb2b6b7822ca3af4705882fc5e390d74bffcb95b3a6fd37364b1215eceb48"},
+    {"ref": "governance/protocols/g4_oracle_myopic_synthetic.temporal.json at source commit", "sha256": "0562aa9b75446ddeb9e6d8782b18c026a77931f6a625578bd0a5e47b8c82207a"},
+    {"ref": "governance/phase6/G4_ORACLE_MYOPIC_LAB_SPEC.md at source commit", "sha256": "2941582efbe1c4c418425c0d22246453d1c75a110bd35a917c1e95924696d6dd"},
+    {"ref": "RL/scripts/g4_oracle_myopic_lab.py at source commit", "sha256": "0eb56ed08670588de5f08cecbd7fce14f8af2927d476ebb748699683a63409d2"}
+  ],
+  "output_fingerprints": [
+    {"ref": "governance/phase6/results/g4_oracle_myopic_001.json", "sha256": "86a67856069bfa7757d3816f559a6058fe882ac4a5d8f7a54b378c84ae47d3f0"}
+  ],
+  "checks": {
+    "technical": {"status": "PASS", "evidence_ref": "ci/tests/test_g4_phase6.py"},
+    "computational_reproduction": {"status": "PASS", "evidence_ref": "governance/phase6/results/g4_oracle_myopic_001.json"},
+    "scientific_interpretation": {"status": "PASS", "evidence_ref": "governance/phase6/G4_ORACLE_MYOPIC_LAB_SPEC.md"}
+  },
+  "findings": [{
+    "claim_id": "G4-SYNTHETIC-PLANNING-GAP-001",
+    "contrast_or_question": "Exact finite-horizon planning minus one-step myopic expected terminal log wealth in the fixed artificial two-regime model",
+    "original_verdict": "NEGATIVE_SYNTHETIC_NO_INCREMENTAL_PLANNING_VALUE",
+    "result_type": "NEGATIVE",
+    "evidence_ref": "governance/phase6/results/g4_oracle_myopic_001.json",
+    "interpretation": "Both policies selected (0.25, 0.50, 0.25, 0.00) initially and attained expected log wealth 0.02101693363030389; the primary gap is exactly zero in this implementation. Horizon-one and zero-budget controls passed. A second execution produced an identical SHA-256."
+  }],
+  "interpretation_scope": "One prespecified three-decision synthetic regime model with residual turnover budget 0.50; no G4 market observations",
+  "limitations": [
+    "A null gap here does not disprove planning value in other synthetic models, horizons, budgets or markets.",
+    "No local reconstruction of the 959 empirical G4.2 transitions was possible because IEF and GLD raw sources were missing.",
+    "The repeated run used the same local machine and environment, not an independent external environment."
+  ],
+  "supersedes": []
+}
