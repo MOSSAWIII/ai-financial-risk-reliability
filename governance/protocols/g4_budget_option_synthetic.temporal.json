@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "G4-BUDGET-OPTION-SYNTHETIC-002",
+  "cases": [
+    {
+      "case_id": "SYNTHETIC_T0",
+      "decision_at": "2027-02-01T16:00:00-05:00",
+      "information_cutoff_at": "2027-02-01T16:00:00-05:00",
+      "outcome_start_at": "2027-02-01T16:00:01-05:00",
+      "outcome_end_at": "2027-02-08T16:00:00-05:00",
+      "features": [{"name": "fixed model and winner-signal probabilities, not its realization", "observed_through_at": "2027-02-01T16:00:00-05:00", "published_at": "2027-02-01T16:00:00-05:00", "acquired_at": "2027-02-01T16:00:00-05:00", "available_at": "2027-02-01T16:00:00-05:00"}],
+      "training_labels": [], "cash_flows": []
+    },
+    {
+      "case_id": "SYNTHETIC_T1",
+      "decision_at": "2027-02-08T16:00:00-05:00",
+      "information_cutoff_at": "2027-02-08T16:00:00-05:00",
+      "outcome_start_at": "2027-02-08T16:00:01-05:00",
+      "outcome_end_at": "2027-02-15T16:00:00-05:00",
+      "features": [{"name": "realized winner signal", "observed_through_at": "2027-02-08T16:00:00-05:00", "published_at": "2027-02-08T16:00:00-05:00", "acquired_at": "2027-02-08T16:00:00-05:00", "available_at": "2027-02-08T16:00:00-05:00"}],
+      "training_labels": [], "cash_flows": []
+    }
+  ]
+}

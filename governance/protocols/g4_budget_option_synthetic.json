@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "G4-BUDGET-OPTION-SYNTHETIC-002",
+  "version": "1",
+  "study": "SEQUENTIAL_FINANCIAL_DECISIONS",
+  "title": "Synthetic value of preserving turnover budget until a future signal",
+  "question": "Does exact two-step planning gain more than 0.01 expected terminal log wealth over a myopic rule when a future winner signal is learned after the first decision?",
+  "hypotheses": ["The expected terminal log-wealth gap exceeds 0.01 with identical information and actions."],
+  "registration_timing": "PRE_RESULT_LOCKED",
+  "scientific_status": "FROZEN",
+  "decision_unit": "one artificial two-decision allocation problem",
+  "temporal_contract": {
+    "decision_time": "two fictitious weekly decision instants t0 and t1",
+    "information_cutoff": "t0 knows the model and signal distribution but not the realized winner; t1 observes the winner before action",
+    "outcome_start": "strictly after each decision",
+    "outcome_end": "at the following fictitious decision or terminal instant",
+    "split_or_holdout_rule": "fully specified synthetic model; no empirical holdout claim"
+  },
+  "inputs": [{
+    "source_id": "DECLARED_SYNTHETIC_BUDGET_OPTION_MODEL",
+    "manifest_ref": "governance/phase6/G4_BUDGET_OPTION_LAB_SPEC.md",
+    "fingerprint": null,
+    "availability_at_decision": "model and signal probabilities known at t0; realized winner known only at t1"
+  }],
+  "comparators": ["EXACT_TWO_STEP_DYNAMIC_PROGRAMMING", "ONE_STEP_EXPECTED_LOG_GROWTH_MYOPIC"],
+  "primary_outcome": "oracle minus myopic expected terminal log wealth over the declared two-decision synthetic model",
+  "decision_rule": "POSITIVE_MECHANISM only if gap > 0.01, actions differ, and four prespecified controls pass; otherwise NEGATIVE_NO_MATERIAL_GAP or INCONCLUSIVE as specified.",
+  "stop_rules": ["Report INCONCLUSIVE if any control, feasibility, causality, or determinism check fails."],
+  "interpretation_limits": [
+    "A constructed synthetic possibility is not an empirical frequency, investment return, or proof that RL is needed.",
+    "The previous negative synthetic lab remains unchanged and separate."
+  ],
+  "provenance": {"frozen_at_utc": null, "git_commit": null, "sha256": null, "supersedes": []}
+}
