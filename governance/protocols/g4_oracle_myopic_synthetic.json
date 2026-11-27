@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "G4-STRUCTURAL-ORACLE-MYOPIC-001",
+  "version": "1",
+  "study": "SEQUENTIAL_FINANCIAL_DECISIONS",
+  "title": "Finite-horizon G4 oracle versus myopic synthetic laboratory",
+  "question": "Does exact planning add expected terminal log wealth over one-step choice in the declared synthetic model?",
+  "hypotheses": ["The primary gap is positive under the same information set and turnover constraints."],
+  "registration_timing": "PRE_RESULT_LOCKED",
+  "scientific_status": "FROZEN",
+  "decision_unit": "one artificial weekly allocation decision",
+  "temporal_contract": {
+    "decision_time": "synthetic weekly decision instant",
+    "information_cutoff": "current regime observed at the decision instant",
+    "outcome_start": "strictly after the current decision",
+    "outcome_end": "at the next synthetic decision instant",
+    "split_or_holdout_rule": "fully specified synthetic model; no historical split or holdout claim"
+  },
+  "inputs": [{
+    "source_id": "DECLARED_SYNTHETIC_TWO_REGIME_MODEL",
+    "manifest_ref": "governance/phase6/G4_ORACLE_MYOPIC_LAB_SPEC.md",
+    "fingerprint": null,
+    "availability_at_decision": "transition probabilities and return support known; next realization unknown"
+  }],
+  "comparators": ["EXACT_FINITE_HORIZON_DYNAMIC_PROGRAMMING", "ONE_STEP_EXPECTED_LOG_GROWTH_MYOPIC"],
+  "primary_outcome": "difference in expected terminal log wealth over three artificial decisions",
+  "decision_rule": "Use the fixed model, shared feasible actions, exact Bellman recursion and lexicographic tie break declared in the phase 6 lab specification.",
+  "stop_rules": ["Stop and report INCONCLUSIVE if horizon-one, zero-budget, feasibility or deterministic controls fail."],
+  "interpretation_limits": [
+    "Artificial outcomes are not G4 market transitions or a historical policy comparison.",
+    "A positive value applies only to this prespecified synthetic regime model and residual budget."
+  ],
+  "provenance": {"frozen_at_utc": null, "git_commit": null, "sha256": null, "supersedes": []}
+}
