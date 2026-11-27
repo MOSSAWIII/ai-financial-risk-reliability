@@ -21,6 +21,7 @@ PILOTS_BASE = "b7438a8b2eb5d576d512854d827ba0ed8aed8283"
 TEMPORAL_AUDIT_BASE = "a19d9afb321d29842be76bab61f7b03afa2658a9"
 G4_LAB_BASE = "c89259b9e8db34a5dcf8e15e79e8129d71589dea"
 LOCAL_DATA_BASE = "0dee95a322c207b3b8fa455abc98210deebab788"
+G4_FOLLOWUP_BASE = "405e7e6aa64c50a415134a97ef9fba5a5c326121"
 
 # Explicitly excludes empirical data audits, readiness reconstruction, historical
 # comparisons, and the historical G4.1 gate that is superseded by G4.2.
@@ -111,9 +112,11 @@ def check_frozen() -> None:
     g4_lab = frozen_paths(
         G4_LAB_BASE,
         lambda path: path in {
+            "RL/scripts/g4_oracle_myopic_lab.py",
             "governance/protocols/g4_oracle_myopic_synthetic.json",
             "governance/protocols/g4_oracle_myopic_synthetic.temporal.json",
             "governance/phase6/G4_ORACLE_MYOPIC_LAB_SPEC.md",
+            "governance/phase6/G4_ORACLE_MYOPIC_RESULT.md",
             "governance/phase6/experiments/g4_oracle_myopic_001.json",
             "governance/phase6/results/g4_oracle_myopic_001.json",
         },
@@ -121,7 +124,29 @@ def check_frozen() -> None:
     local_data = frozen_paths(
         LOCAL_DATA_BASE, lambda path: path == "governance/data/g4_causal_snapshot_v1.json"
     )
-    if not research or not governance or not pilots or not temporal_audit or len(g4_lab) != 5 or len(local_data) != 1:
+    g4_followup = frozen_paths(
+        G4_FOLLOWUP_BASE,
+        lambda path: path in {
+            "RL/scripts/g4_budget_option_lab.py",
+            "RL/scripts/g4_revealed_winner_lab.py",
+            "governance/protocols/g4_budget_option_synthetic.json",
+            "governance/protocols/g4_budget_option_synthetic.temporal.json",
+            "governance/protocols/g4_revealed_winner_synthetic.json",
+            "governance/protocols/g4_revealed_winner_synthetic.temporal.json",
+            "governance/phase6/G4_BUDGET_OPTION_LAB_SPEC.md",
+            "governance/phase6/G4_BUDGET_OPTION_RESULT.md",
+            "governance/phase6/G4_REVEALED_WINNER_LAB_SPEC.md",
+            "governance/phase6/G4_REVEALED_WINNER_RESULT.md",
+            "governance/phase6/experiments/g4_budget_option_002.json",
+            "governance/phase6/experiments/g4_revealed_winner_003.json",
+            "governance/phase6/results/g4_budget_option_002.json",
+            "governance/phase6/results/g4_revealed_winner_003.json",
+            "governance/phase6/G4_OFFLINE_UBUNTU_REPRODUCTION_2026-11-27.md",
+            "governance/phase6/results/g4_offline_ubuntu_reproduction.json",
+            "ci/g4_ubuntu_reproduction.py",
+        },
+    )
+    if not research or not governance or not pilots or not temporal_audit or len(g4_lab) != 7 or len(local_data) != 1 or len(g4_followup) != 17:
         fail("frozen snapshots are unexpectedly empty")
     check_snapshot(G4_BASE, research)
     check_snapshot(GOVERNANCE_BASE, governance)
@@ -129,10 +154,12 @@ def check_frozen() -> None:
     check_snapshot(TEMPORAL_AUDIT_BASE, temporal_audit)
     check_snapshot(G4_LAB_BASE, g4_lab)
     check_snapshot(LOCAL_DATA_BASE, local_data)
+    check_snapshot(G4_FOLLOWUP_BASE, g4_followup)
     print(
         f"Frozen blobs: {len(research)} research, {len(governance)} governance, "
         f"{len(pilots)} pilot records, {len(temporal_audit)} temporal audit, "
-        f"{len(g4_lab)} G4 lab records, {len(local_data)} local data snapshot"
+        f"{len(g4_lab)} G4 lab records, {len(local_data)} local data snapshot, "
+        f"{len(g4_followup)} G4 follow-up records"
     )
 
 
