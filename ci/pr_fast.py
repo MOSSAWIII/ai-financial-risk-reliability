@@ -36,6 +36,7 @@ SYNTHETIC_TESTS = (
     "validation/tests/test_temporal.py",
     "ci/tests/test_controlled_reproduction.py",
     "ci/tests/test_g4_phase6.py",
+    "ci/tests/test_local_data_store.py",
 )
 
 FROZEN_PREFIXES = (

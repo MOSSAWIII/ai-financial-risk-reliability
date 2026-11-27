@@ -15,6 +15,9 @@ from pathlib import Path
 from typing import Any
 
 from controlled_reproduction import ROOT, inspect_entry, manifest_records, preflight_archive, sha256
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from local_data.store import LocalDataError, resolve_object
 from pr_fast import G4_BASE, check_dependencies, check_frozen, check_snapshot
 
 
@@ -26,6 +29,7 @@ SOURCE_IDS = {
 }
 ASSETS = tuple(SOURCE_IDS)
 EXPECTED = json.loads((ROOT / "RL/results/g4_problem_redesign/transition_build_report.json").read_text(encoding="utf-8"))
+SNAPSHOT = json.loads((ROOT / "governance/data/g4_causal_snapshot_v1.json").read_text(encoding="utf-8"))
 
 
 def validate_rows(
@@ -83,7 +87,7 @@ def validate_rows(
     return {"rows_checked": len(rows), "first_decision": rows[0]["decision_date"], "last_decision": rows[-1]["decision_date"], "last_outcome_end": rows[-1]["outcome_end_date"]}
 
 
-def run(archive: Path) -> dict[str, Any]:
+def run(archive: Path, *, source_mode: str = "canonical", store_root: Path | None = None) -> dict[str, Any]:
     check_dependencies()
     check_frozen()
     check_snapshot(G4_BASE, [
@@ -103,31 +107,48 @@ def run(archive: Path) -> dict[str, Any]:
         "governance_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT).decode().strip(),
         "frozen_branch_commit": G4_BASE,
         "frozen_transition_sha256": EXPECTED["transitions_sha256"],
+        "source_mode": source_mode,
         "performance_comparison_performed": False,
         "source_results": {},
     }
     canonical: dict[str, bytes] = {}
-    for asset, identifier in SOURCE_IDS.items():
-        entry = records[identifier]
-        inspected = inspect_entry(archive, entry)
-        result: dict[str, Any] = {"manifest_id": identifier, "raw_status": inspected["status"]}
-        if inspected["status"] == "MATCH":
-            raw = archive / entry["local_file"]
-            projection, observed = canonical_document(raw.read_bytes(), asset)
-            digest = hashlib.sha256(projection).hexdigest()
-            result.update({
-                "raw_sha256": inspected["files"][0]["sha256"],
-                "causal_sha256": digest,
-                "causal_matches_frozen": digest == EXPECTED["source_sha256"][asset],
-                "observed_structure": observed,
-            })
-            canonical[asset] = projection
-        report["source_results"][asset] = result
+    if source_mode == "canonical":
+        root = store_root or archive / "data/processed/rl/g4_causal_store"
+        report["local_store_root"] = str(root.resolve())
+        if SNAPSHOT["assets"] != EXPECTED["source_sha256"] or SNAPSHOT["expected_transition_sha256"] != EXPECTED["transitions_sha256"]:
+            raise ValueError("local snapshot declaration differs from frozen G4.2 report")
+        for asset, digest in SNAPSHOT["assets"].items():
+            try:
+                path = resolve_object(root, digest)
+            except LocalDataError as exc:
+                report["source_results"][asset] = {"status": "MISSING_OR_REVISED_LOCAL_OBJECT", "reason": str(exc), "causal_sha256_expected": digest}
+            else:
+                canonical[asset] = path.read_bytes()
+                report["source_results"][asset] = {"status": "MATCH", "causal_sha256": digest, "causal_matches_frozen": True}
+    elif source_mode == "raw-audit":
+        for asset, identifier in SOURCE_IDS.items():
+            entry = records[identifier]
+            inspected = inspect_entry(archive, entry)
+            result: dict[str, Any] = {"manifest_id": identifier, "raw_status": inspected["status"]}
+            if inspected["status"] == "MATCH":
+                raw = archive / entry["local_file"]
+                projection, observed = canonical_document(raw.read_bytes(), asset)
+                digest = hashlib.sha256(projection).hexdigest()
+                result.update({
+                    "raw_sha256": inspected["files"][0]["sha256"],
+                    "causal_sha256": digest,
+                    "causal_matches_frozen": digest == EXPECTED["source_sha256"][asset],
+                    "observed_structure": observed,
+                })
+                canonical[asset] = projection
+            report["source_results"][asset] = result
+    else:
+        raise ValueError(f"unknown source mode: {source_mode}")
     if len(canonical) != 4:
-        report["status"] = "BLOCKED_MISSING_OR_REVISED_SOURCES"
+        report["status"] = "BLOCKED_MISSING_OR_REVISED_LOCAL_OBJECTS"
         report["transition_check"] = "NOT_RUN"
         return report
-    if not all(item["causal_matches_frozen"] for item in report["source_results"].values()):
+    if not all(item.get("causal_matches_frozen") for item in report["source_results"].values()):
         report["status"] = "DIVERGED_CAUSAL_SOURCES"
         report["transition_check"] = "NOT_RUN"
         return report
@@ -160,12 +181,14 @@ def run(archive: Path) -> dict[str, Any]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive-root", type=Path, required=True)
+    parser.add_argument("--source-mode", choices=("canonical", "raw-audit"), default="canonical")
+    parser.add_argument("--store-root", type=Path, help="content-addressed local store; canonical mode only")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     output = args.output.resolve()
     if output.exists() or output.is_relative_to(ROOT) or output.is_relative_to(args.archive_root.resolve()):
         raise SystemExit("output must be a new file outside the research worktrees")
-    report = run(args.archive_root.resolve())
+    report = run(args.archive_root.resolve(), source_mode=args.source_mode, store_root=args.store_root)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({"status": report["status"], "output": str(output)}, sort_keys=True))

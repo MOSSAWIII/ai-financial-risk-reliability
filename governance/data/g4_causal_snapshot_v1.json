@@ -1,0 +1,15 @@
+{
+  "schema_version": "local-causal-snapshot-1.0",
+  "snapshot_id": "G4_2_CAUSAL_MARKET_SLICES_FROZEN",
+  "historical_protocol_commit": "ce73b12aa06012c99e2eeae20e5d72cf17c70033",
+  "assets": {
+    "SPY": "1a5113d3ef96d4681bf6045ab34cb3d287ae37fe2a8ca186f890ddba71641948",
+    "IEF": "da6a037ec2b2b927874d991b4254019c3073b31566fc798818b28a6d2797f267",
+    "GLD": "f1aa5a7075feb3c33a9a3de88c38f0cad8e21d7a89277a436250bdd9f4722305",
+    "BIL": "bd1b75b96dd83c07d54a1b115114a162a7b4f5f16471f947f406d26f0656cb02"
+  },
+  "expected_transition_rows": 959,
+  "expected_transition_sha256": "dd95e2bd438fca90f9636cda3b8c7c86c1ab3b4e0c0834cc171f4af95fde9a0d",
+  "storage": "data/processed/rl/g4_causal_store/objects/sha256/<first-two-hex>/<sha256>",
+  "scientific_scope": "Reproduction of frozen G4.2 transitions only; no G4.1 acquisition audit or policy comparison"
+}
