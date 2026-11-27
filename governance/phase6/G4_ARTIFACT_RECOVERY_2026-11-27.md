@@ -44,3 +44,7 @@ Les rapports `source_audit_report.json` des deux exécutions ont des SHA-256 dif
 | Évaluation de politique G4.2 | `NOT_AUTHORIZED_OR_PERFORMED` |
 
 Les preuves machine spécifiques (chemins des objets, hashes des rapports, SHA bruts de chaque exécution et comparaison numérique détaillée) sont dans les rapports de récupération et de recalcul conservés hors dépôt. Le script `ci/g4_recover_artifacts.py` reprend le contrôle des archives et l'ingestion sans écrasement ; l'acquisition des ZIP a utilisé le réseau, tandis que l'ingestion et le recalcul se sont faits hors ligne.
+
+## Statut de succession — reproduction exacte ultérieure le 27 novembre 2026
+
+Le statut `NOT_YET_RUN` ci-dessus était exact au moment de cette récupération. Le document successeur [G4_OFFLINE_UBUNTU_REPRODUCTION_2026-11-27.md](G4_OFFLINE_UBUNTU_REPRODUCTION_2026-11-27.md) établit la reconstruction exacte, hors ligne pendant le calcul, des 959 transitions et du SHA-256 gelé sous Ubuntu/Python 3.12. Le blocage de l'audit brut G4.1 demeure inchangé.

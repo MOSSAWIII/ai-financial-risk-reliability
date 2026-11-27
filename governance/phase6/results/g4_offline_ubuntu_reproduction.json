@@ -1,0 +1,48 @@
+{
+  "builder_report_matches_frozen": true,
+  "created_at_utc": "2026-11-27T16:45:18.330017+00:00",
+  "frozen_builder_commit": "ce73b12aa06012c99e2eeae20e5d72cf17c70033",
+  "frozen_builder_sha256": "2e5a434d7e8f6ed179c2668125bc374a1db61df361d139db44418edef62566d1",
+  "g4_1_raw_source_audit_performed": false,
+  "historical_policy_comparison_performed": false,
+  "inputs": {
+    "BIL": {
+      "bytes": 145063,
+      "sha256": "bd1b75b96dd83c07d54a1b115114a162a7b4f5f16471f947f406d26f0656cb02"
+    },
+    "GLD": {
+      "bytes": 141977,
+      "sha256": "f1aa5a7075feb3c33a9a3de88c38f0cad8e21d7a89277a436250bdd9f4722305"
+    },
+    "IEF": {
+      "bytes": 152333,
+      "sha256": "da6a037ec2b2b927874d991b4254019c3073b31566fc798818b28a6d2797f267"
+    },
+    "SPY": {
+      "bytes": 144863,
+      "sha256": "1a5113d3ef96d4681bf6045ab34cb3d287ae37fe2a8ca186f890ddba71641948"
+    }
+  },
+  "interfaces_inside_namespace": [
+    "lo"
+  ],
+  "platform": "Linux-7.0.0-1016-aws-x86_64-with-glibc2.43",
+  "python_version": "3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]",
+  "rebuilt_audit": {
+    "first_decision": "2008-05-30",
+    "last_decision": "2026-10-09",
+    "last_outcome_end": "2026-10-16",
+    "rows_checked": 959
+  },
+  "rebuilt_transition_sha256": "dd95e2bd438fca90f9636cda3b8c7c86c1ab3b4e0c0834cc171f4af95fde9a0d",
+  "reference_audit": {
+    "first_decision": "2008-05-30",
+    "last_decision": "2026-10-09",
+    "last_outcome_end": "2026-10-16",
+    "rows_checked": 959
+  },
+  "reference_transition_sha256": "dd95e2bd438fca90f9636cda3b8c7c86c1ab3b4e0c0834cc171f4af95fde9a0d",
+  "schema_version": "g4-offline-ubuntu-reproduction-1.0",
+  "source_commit": "326f0dc1d1317a505c0e11555e35aebf9cda193e",
+  "status": "EXACT_REPRODUCTION"
+}
