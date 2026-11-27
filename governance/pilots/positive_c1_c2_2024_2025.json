@@ -1,0 +1,103 @@
+{
+  "checks": {
+    "computational_reproduction": {
+      "evidence_ref": "RL/docs/PREMIERE_COMPARAISON_HISTORIQUE_C1_C2_2024_2025.md",
+      "status": "PASS"
+    },
+    "scientific_interpretation": {
+      "evidence_ref": "RL/docs/PREMIERE_COMPARAISON_HISTORIQUE_C1_C2_2024_2025.md",
+      "status": "PASS"
+    },
+    "technical": {
+      "evidence_ref": "RL/docs/PREMIERE_COMPARAISON_HISTORIQUE_C1_C2_2024_2025.md",
+      "status": "PASS"
+    }
+  },
+  "experiment_id": "PILOT-POSITIVE-C1-C2-2024-2025",
+  "findings": [
+    {
+      "claim_id": "C1-C2-TERMINAL-2024-2025",
+      "contrast_or_question": "C2 minus C1 terminal wealth in eight locked cells",
+      "evidence_ref": "RL/docs/PREMIERE_COMPARAISON_HISTORIQUE_C1_C2_2024_2025.md",
+      "interpretation": "All eight paired differences are positive; the five frozen outputs match byte for byte.",
+      "original_verdict": "HISTORICAL_C1_C2_COMPARISON_VALIDATED",
+      "result_type": "POSITIVE"
+    }
+  ],
+  "input_fingerprints": [
+    {
+      "ref": "canonical C1-C2 source manifest fingerprint",
+      "sha256": "01e698d5e2b1a88793d1a372addb9910a1ab20e26456f910a9594ef2aec641c9"
+    },
+    {
+      "ref": "strict documentary grid, canonical CRLF",
+      "sha256": "d417dee20ba886d28dddcd2c42d2d8e9ebe8b77a30e5dfe00fd70adce1ed311c"
+    },
+    {
+      "ref": "conditional documentary grid, canonical CRLF",
+      "sha256": "d8f58b1bba900573d7b15cdf3af6d4d3648233d33746d6b3eb9e67758ea7af59"
+    },
+    {
+      "ref": "RL/data_manifest.json:yahoo_bil_chart_ohlcv_20261019",
+      "sha256": "2eaa0529ae97b0e8e078285e8daa5247176c42b6df114019d6e0e2c4b3f838d2"
+    },
+    {
+      "ref": "RL/data_manifest.json:yahoo_spy_chart_ohlcv_20261019",
+      "sha256": "b77099e8c46a954f045e95432d2b6220a526f15322c87b877aafae628da14f52"
+    },
+    {
+      "ref": "RL/data_manifest.json:ssga_spdr_distributions_20261019",
+      "sha256": "6b65cbf956b5d25705d08470006a0e97e6a7d2a0d5cfd08b63f6f79783b06320"
+    },
+    {
+      "ref": "RL/data_manifest.json:yahoo_spy_bil_market_audit_v1_20261019",
+      "sha256": "e33ba4c2b5b962e6f46b7f37853eb73fc5bdc27269456830dbc77fb72274fe89"
+    },
+    {
+      "ref": "RL/data_manifest.json:dtcc_t1_conversion_guide_may2024_20261020",
+      "sha256": "1655962c57e5a1459cf0d29c853b0bf924c3255aba5be0e0d04c4a7d2536b7f2"
+    },
+    {
+      "ref": "RL/data_manifest.json:sec_settlement_cycle_t1_2023_20261019",
+      "sha256": "e214bf80244fe9107c867d7abeb6a6b969029c519566036e42b081977a9b575a"
+    },
+    {
+      "ref": "RL/data_manifest.json:nyse_trading_calendars_2022_2025_20261019",
+      "sha256": "2c2e63b780c4a373d8d546904ae46c8ba7e8070ad9357d23d2c92749985bb6c9"
+    }
+  ],
+  "interpretation_scope": "One exploratory conditional SPY-BIL episode, 2024-05-29 through 2025-05-29",
+  "kind": "HISTORICAL_COMPARISON",
+  "lifecycle_status": "EXECUTED",
+  "limitations": [
+    "Yahoo prices are retrospective execution proxies, not broker fills",
+    "One episode does not establish general or out-of-sample superiority"
+  ],
+  "output_fingerprints": [
+    {
+      "ref": "RL/results/historical_c1_c2_2024_2025/comparaison_appariee.csv",
+      "sha256": "e0b86234c6f5eb435c1dd6d426d22b3f0af265d2f8a231e3facecc45775ac311"
+    },
+    {
+      "ref": "RL/results/historical_c1_c2_2024_2025/journal_decisions_c2.csv",
+      "sha256": "41fa6239c2a67ed7725f411d50830a42c785d5543aed395350208668980fcd3f"
+    },
+    {
+      "ref": "RL/results/historical_c1_c2_2024_2025/synthese_financiere.csv",
+      "sha256": "aa3b6b992a6b29f21fc4a3eef47127fb21f82ed47dc1412b29efb103fd8d53bf"
+    },
+    {
+      "ref": "RL/results/historical_c1_c2_2024_2025/trajectoire_et_drawdown_s0_d1.svg",
+      "sha256": "7f3b936ae3f0ee23a97ac9cee4a1fa87963b04bb8927e66aa164dd4d540f4b10"
+    },
+    {
+      "ref": "RL/results/historical_c1_c2_2024_2025/trajectoires_quotidiennes.csv",
+      "sha256": "6407a80efc20ea2a5defb73a95bcffc45d697ae7b8f8b762daceddd382085849"
+    }
+  ],
+  "protocol_ref": "RL/docs/VERROUILLAGE_INFORMATIONNEL_ET_CONTRAT_HISTORIQUE_C2.md",
+  "registration_timing": "PRE_RESULT_LOCKED",
+  "schema_version": "1.0",
+  "source_commit": "8dd703dfad1f083cae7b5e462b75b26694139a81",
+  "supersedes": []
+}

@@ -1,0 +1,40 @@
+{
+  "checks": {
+    "computational_reproduction": {
+      "evidence_ref": null,
+      "status": "NOT_ASSESSED"
+    },
+    "scientific_interpretation": {
+      "evidence_ref": null,
+      "status": "NOT_ASSESSED"
+    },
+    "technical": {
+      "evidence_ref": "RL/tests/test_synthetic_portfolio_ledger.py",
+      "status": "PASS"
+    }
+  },
+  "experiment_id": "PILOT-SYNTHETIC-LEDGER",
+  "findings": [
+    {
+      "claim_id": "TECH-LEDGER-INVARIANTS",
+      "contrast_or_question": "Synthetic accounting and temporal invariants",
+      "evidence_ref": "RL/docs/VALIDATION_REGISTRE_COMPTABLE_SYNTHETIQUE.md",
+      "interpretation": "48 current synthetic tests passed; the frozen 2026-10-19 validation documented 29 at its own date. No market performance or byte-identical scientific output is claimed.",
+      "original_verdict": null,
+      "result_type": "TECHNICAL_ONLY"
+    }
+  ],
+  "input_fingerprints": [],
+  "interpretation_scope": "Technical validation with artificial inputs only",
+  "kind": "TECHNICAL_VALIDATION",
+  "lifecycle_status": "EXECUTED",
+  "limitations": [
+    "Not a market simulator, backtest, or broker execution model"
+  ],
+  "output_fingerprints": [],
+  "protocol_ref": "RL/docs/VALIDATION_REGISTRE_COMPTABLE_SYNTHETIQUE.md",
+  "registration_timing": "UNKNOWN",
+  "schema_version": "1.0",
+  "source_commit": "ce73b12aa06012c99e2eeae20e5d72cf17c70033",
+  "supersedes": []
+}

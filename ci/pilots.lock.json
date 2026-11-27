@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "g4_snapshot": "ce73b12aa06012c99e2eeae20e5d72cf17c70033",
+  "historical_snapshot": "8dd703dfad1f083cae7b5e462b75b26694139a81",
+  "historical_distributions": {
+    "et-xmlfile": "2.0.0",
+    "numpy": "2.2.1",
+    "openpyxl": "3.1.5",
+    "pandas": "2.2.3",
+    "python-dateutil": "2.9.0.post0",
+    "pytz": "2024.2"
+  },
+  "synthetic_ledger": {
+    "expected_passed": 48,
+    "test_path": "RL/tests/test_synthetic_portfolio_ledger.py"
+  },
+  "positive_c1_c2": {
+    "expected_complete_cells": 8,
+    "expected_runs": 16,
+    "expected_c2_decisions": 416,
+    "source_fingerprint": "01e698d5e2b1a88793d1a372addb9910a1ab20e26456f910a9594ef2aec641c9",
+    "strict_grid_sha256": "d417dee20ba886d28dddcd2c42d2d8e9ebe8b77a30e5dfe00fd70adce1ed311c",
+    "conditional_grid_sha256": "d8f58b1bba900573d7b15cdf3af6d4d3648233d33746d6b3eb9e67758ea7af59",
+    "output_sha256": {
+      "comparaison_appariee.csv": "e0b86234c6f5eb435c1dd6d426d22b3f0af265d2f8a231e3facecc45775ac311",
+      "journal_decisions_c2.csv": "41fa6239c2a67ed7725f411d50830a42c785d5543aed395350208668980fcd3f",
+      "synthese_financiere.csv": "aa3b6b992a6b29f21fc4a3eef47127fb21f82ed47dc1412b29efb103fd8d53bf",
+      "trajectoire_et_drawdown_s0_d1.svg": "7f3b936ae3f0ee23a97ac9cee4a1fa87963b04bb8927e66aa164dd4d540f4b10",
+      "trajectoires_quotidiennes.csv": "6407a80efc20ea2a5defb73a95bcffc45d697ae7b8f8b762daceddd382085849"
+    }
+  },
+  "blocked_2025_2026": {
+    "configuration_sha256": "39c05d75a8ef83eef4601cdd9343e0c0fc0ac93c84009c389da90a250795e1b9",
+    "expected_sessions": 252,
+    "expected_weekly_decisions": 52,
+    "expected_blocking_cycle": 47,
+    "expected_blocking_date": "2026-04-20",
+    "output_sha256": {
+      "sources_configuration.csv": "de542019ed57c8d3bc92284494f49f3f00a902ab2a99389bb36714e4eaae8b35",
+      "statut_validation_documentaire.json": "b2ba0bff61bfad15a4a3038673baf9a5fd43b640ee75cecc774ba6543331c379"
+    }
+  }
+}
