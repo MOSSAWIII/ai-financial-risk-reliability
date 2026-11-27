@@ -1,0 +1,13 @@
+# Effective when the target branch requires Code Owner review.
+/.github/CODEOWNERS @MOSSAWIII
+/.github/workflows/ @MOSSAWIII
+/ci/ @MOSSAWIII
+/governance/ @MOSSAWIII
+/docs/ @MOSSAWIII
+/notebooks/ @MOSSAWIII
+/EDA/ @MOSSAWIII
+/RL/docs/ @MOSSAWIII
+/RL/configs/ @MOSSAWIII
+/RL/results/ @MOSSAWIII
+/RL/tests/fixtures/ @MOSSAWIII
+/RL/data_manifest.json @MOSSAWIII

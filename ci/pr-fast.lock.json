@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "scope": "pr-fast synthetic tests and governance schema validation only",
+  "python": "3.11.5",
+  "distributions": {
+    "attrs": "24.3.0",
+    "colorama": "0.4.6",
+    "iniconfig": "2.1.0",
+    "jsonschema": "4.23.0",
+    "jsonschema-specifications": "2024.10.1",
+    "packaging": "24.2",
+    "pluggy": "1.6.0",
+    "pytest": "8.3.5",
+    "referencing": "0.35.1",
+    "rpds-py": "0.22.3",
+    "tzdata": "2024.2"
+  }
+}

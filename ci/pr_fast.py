@@ -1,0 +1,259 @@
+#!/usr/bin/env python3
+"""Offline, allowlisted PR checks. Never reconstruct historical research outputs."""
+
+from __future__ import annotations
+
+import copy
+import json
+import os
+import socket
+import subprocess
+import sys
+from importlib import metadata
+from pathlib import Path
+from typing import NoReturn
+
+
+ROOT = Path(__file__).resolve().parents[1]
+G4_BASE = "ce73b12aa06012c99e2eeae20e5d72cf17c70033"
+GOVERNANCE_BASE = "b5f1f5ea98dc2630a6122e3f96002f279e9386f8"
+
+# Explicitly excludes empirical data audits, readiness reconstruction, historical
+# comparisons, and the historical G4.1 gate that is superseded by G4.2.
+SYNTHETIC_TESTS = (
+    "RL/tests/test_synthetic_portfolio_ledger.py",
+    "RL/tests/test_synthetic_decision_adapter.py",
+    "RL/tests/test_synthetic_input_boundary.py",
+    "RL/tests/test_synthetic_c2_rebalancing.py",
+    "RL/tests/test_synthetic_c2_conditional_integrated.py",
+    "RL/tests/test_sequentiality_v2.py",
+    "RL/tests/test_g3_learning_value.py",
+    "RL/tests/test_g4_transition_builder.py",
+    "RL/tests/test_g4_source_semantic_audit.py",
+)
+
+FROZEN_PREFIXES = (
+    "docs/",
+    "notebooks/",
+    "EDA/",
+    "RL/docs/",
+    "RL/configs/",
+    "RL/results/",
+    "RL/tests/fixtures/",
+)
+FROZEN_EXACT = {"RL/data_manifest.json"}
+GOVERNANCE_V1_PREFIX = "governance/"
+
+
+def fail(message: str) -> NoReturn:
+    raise SystemExit(f"pr-fast: {message}")
+
+
+def git(*args: str) -> bytes:
+    try:
+        return subprocess.check_output(
+            ["git", *args], cwd=ROOT, stderr=subprocess.PIPE
+        )
+    except (OSError, subprocess.CalledProcessError) as exc:
+        fail(f"Git evidence unavailable: {' '.join(args)} ({exc})")
+
+
+def frozen_paths(commit: str, include) -> list[str]:
+    paths = git("ls-tree", "-r", "-z", "--name-only", commit)
+    return [
+        item.decode("utf-8")
+        for item in paths.split(b"\0")
+        if item and include(item.decode("utf-8"))
+    ]
+
+
+def check_snapshot(commit: str, paths: list[str]) -> None:
+    for relative in paths:
+        path = ROOT / relative
+        if not path.is_file() or path.is_symlink():
+            fail(f"frozen file missing or replaced by symlink: {relative}")
+        expected = git("rev-parse", f"{commit}:{relative}").strip().decode("ascii")
+        staged = git("ls-files", "-s", "--", relative).decode("utf-8").split()
+        if len(staged) < 2 or staged[1] != expected:
+            fail(f"frozen Git blob changed: {relative} (baseline {commit[:8]})")
+        # Git's own comparison handles the repository's historical CRLF blobs
+        # and core.autocrlf settings without treating checkout conversion as an edit.
+        worktree_diff = subprocess.run(
+            ["git", "diff", "--quiet", "--", relative], cwd=ROOT, check=False
+        )
+        if worktree_diff.returncode != 0:
+            fail(f"frozen working file changed: {relative}")
+
+
+def check_frozen() -> None:
+    research = frozen_paths(
+        G4_BASE,
+        lambda path: path in FROZEN_EXACT
+        or any(path.startswith(prefix) for prefix in FROZEN_PREFIXES),
+    )
+    governance = frozen_paths(
+        GOVERNANCE_BASE, lambda path: path.startswith(GOVERNANCE_V1_PREFIX)
+    )
+    if not research or not governance:
+        fail("frozen snapshots are unexpectedly empty")
+    check_snapshot(G4_BASE, research)
+    check_snapshot(GOVERNANCE_BASE, governance)
+    print(f"Frozen bytes: {len(research)} research, {len(governance)} governance")
+
+
+def check_dependencies() -> None:
+    lock = json.loads((ROOT / "ci" / "pr-fast.lock.json").read_text(encoding="utf-8"))
+    observed_python = ".".join(str(part) for part in sys.version_info[:3])
+    if observed_python != lock["python"]:
+        fail(f"Python {observed_python} differs from lock {lock['python']}")
+    for name, expected in lock["distributions"].items():
+        try:
+            observed = metadata.version(name)
+        except metadata.PackageNotFoundError:
+            fail(f"locked distribution missing: {name}=={expected}")
+        if observed != expected:
+            fail(f"{name} {observed} differs from lock {expected}")
+    print(f"Environment: Python {observed_python}; {len(lock['distributions'])} locked distributions")
+
+
+def deny_network() -> None:
+    def denied(*_args, **_kwargs) -> NoReturn:
+        fail("network or child process attempted during offline checks")
+
+    def audit(event: str, _args: tuple[object, ...]) -> None:
+        if event.startswith("socket.") or event in {
+            "subprocess.Popen",
+            "os.system",
+            "os.exec",
+            "os.posix_spawn",
+        }:
+            fail(f"forbidden offline operation: {event}")
+
+    socket.socket.connect = denied  # type: ignore[method-assign]
+    socket.socket.connect_ex = denied  # type: ignore[method-assign]
+    socket.socket.sendto = denied  # type: ignore[method-assign]
+    socket.create_connection = denied  # type: ignore[assignment]
+    socket.getaddrinfo = denied  # type: ignore[assignment]
+    subprocess.Popen = denied  # type: ignore[assignment]
+    sys.addaudithook(audit)
+
+
+def validate_schemas() -> None:
+    from jsonschema import Draft202012Validator, ValidationError
+
+    schemas = {}
+    for name in ("protocol", "experiment"):
+        path = ROOT / "governance" / f"{name}.schema.json"
+        schema = json.loads(path.read_text(encoding="utf-8"))
+        Draft202012Validator.check_schema(schema)
+        schemas[name] = Draft202012Validator(schema)
+
+    protocol = {
+        "schema_version": "1.0",
+        "protocol_id": "SYNTHETIC_SCHEMA_CHECK",
+        "version": "1",
+        "study": "SEQUENTIAL_FINANCIAL_DECISIONS",
+        "title": "Synthetic schema fixture",
+        "question": "Does the schema reject invalid temporal contracts?",
+        "registration_timing": "PRE_RESULT_LOCKED",
+        "scientific_status": "DRAFT",
+        "decision_unit": "artificial step",
+        "temporal_contract": {
+            "decision_time": "t close",
+            "information_cutoff": "t close",
+            "outcome_start": "after t close",
+            "outcome_end": "t+1 close",
+            "split_or_holdout_rule": "artificial inputs only",
+        },
+        "inputs": [{
+            "source_id": "SYNTHETIC",
+            "manifest_ref": "in-memory fixture",
+            "fingerprint": None,
+            "availability_at_decision": "known at t",
+        }],
+        "comparators": ["A", "B"],
+        "primary_outcome": "artificial score",
+        "decision_rule": "A exceeds B",
+        "stop_rules": ["stop if input absent"],
+        "interpretation_limits": ["no historical inference"],
+        "provenance": {
+            "frozen_at_utc": None,
+            "git_commit": None,
+            "sha256": None,
+            "supersedes": [],
+        },
+    }
+    schemas["protocol"].validate(protocol)
+    invalid_protocol = copy.deepcopy(protocol)
+    del invalid_protocol["temporal_contract"]["information_cutoff"]
+    try:
+        schemas["protocol"].validate(invalid_protocol)
+    except ValidationError:
+        pass
+    else:
+        fail("protocol schema accepted missing information cutoff")
+
+    experiment = {
+        "schema_version": "1.0",
+        "experiment_id": "SYNTHETIC_SCHEMA_CHECK",
+        "protocol_ref": "SYNTHETIC_SCHEMA_CHECK",
+        "kind": "SYNTHETIC_STRUCTURAL",
+        "lifecycle_status": "EXECUTED",
+        "registration_timing": "PRE_RESULT_LOCKED",
+        "source_commit": None,
+        "input_fingerprints": [],
+        "output_fingerprints": [],
+        "checks": {
+            name: {"status": "NOT_ASSESSED", "evidence_ref": None}
+            for name in ("technical", "computational_reproduction", "scientific_interpretation")
+        },
+        "findings": [
+            {
+                "claim_id": "A",
+                "contrast_or_question": "A vs B",
+                "original_verdict": None,
+                "result_type": kind,
+                "evidence_ref": "in-memory fixture",
+                "interpretation": "synthetic only",
+            }
+            for kind in ("POSITIVE", "NEGATIVE")
+        ],
+        "interpretation_scope": "schema validation only",
+        "limitations": ["no empirical data"],
+        "supersedes": [],
+    }
+    schemas["experiment"].validate(experiment)
+    invalid_experiment = copy.deepcopy(experiment)
+    invalid_experiment["findings"] = []
+    try:
+        schemas["experiment"].validate(invalid_experiment)
+    except ValidationError:
+        pass
+    else:
+        fail("experiment schema accepted empty findings")
+    print("Schemas: Draft 2020-12 valid; synthetic positive and negative cases checked")
+
+
+def run_synthetic_tests() -> None:
+    os.environ["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] = "1"
+    import pytest
+
+    status = pytest.main(["-q", "-p", "no:cacheprovider", *SYNTHETIC_TESTS])
+    if status != 0:
+        fail(f"synthetic test suite failed ({status})")
+
+
+def main() -> None:
+    os.chdir(ROOT)
+    # Force zoneinfo to use the locked tzdata distribution, not the host's
+    # potentially different system time-zone database.
+    os.environ["PYTHONTZPATH"] = ""
+    check_dependencies()
+    check_frozen()
+    deny_network()
+    validate_schemas()
+    run_synthetic_tests()
+
+
+if __name__ == "__main__":
+    main()

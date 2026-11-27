@@ -1,0 +1,31 @@
+name: pr-fast offline scientific checks
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pr-fast:
+    # Provision this runner with Python 3.11.5, ci/pr-fast.lock.json's exact
+    # distributions, and permission to create a Linux network namespace.
+    # The GitHub control plane and checkout need GitHub connectivity; all
+    # repository code below executes without a network interface.
+    runs-on: [self-hosted, linux, x64, pr-fast-offline]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Synthetic tests, schema validation, and frozen-byte guard
+        env:
+          PYTHONNOUSERSITE: "1"
+          PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1"
+          PIP_NO_INDEX: "1"
+          PIP_DISABLE_PIP_VERSION_CHECK: "1"
+          PYTHONTZPATH: ""
+        run: |
+          sudo -n unshare --net -- python3.11 ci/pr_fast.py
