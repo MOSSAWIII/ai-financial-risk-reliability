@@ -24,8 +24,12 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Use preinstalled Python 3.12
-        run: python3.12 --version
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          check-latest: false
+      - name: Confirm Python 3.12 runtime
+        run: python --version
       - name: Stage existing historical GitHub artifact
         uses: actions/download-artifact@v4
         with:
@@ -40,7 +44,7 @@ jobs:
           PIP_NO_INDEX: "1"
         run: |
           set -euo pipefail
-          PYTHON_312="$(command -v python3.12)"
+          PYTHON_312="$(command -v python)"
           sudo -n unshare --net -- "$PYTHON_312" ci/g4_ubuntu_reproduction.py \
             --artifact-dir "${RUNNER_TEMP}/g4-artifact" \
             --output "${RUNNER_TEMP}/g4-offline-ubuntu-report.json"
