@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 import platform
+import socket
 import subprocess
 import sys
 import tempfile
@@ -52,7 +53,9 @@ def main() -> int:
         raise ValueError("output must be new and outside repository and artifact directory")
     if platform.system() != "Linux" or sys.version_info[:2] != (3, 12):
         raise ValueError("Ubuntu/Linux CPython 3.12 required")
-    interfaces = sorted(path.name for path in Path("/sys/class/net").iterdir())
+    # The host's sysfs mount can show host interfaces even after unshare --net.
+    # if_nameindex queries the active network namespace of this process.
+    interfaces = sorted(name for _, name in socket.if_nameindex())
     if interfaces != ["lo"]:
         raise ValueError(f"network namespace not isolated: {interfaces}")
     expected = json.loads((ROOT / "RL/results/g4_problem_redesign/transition_build_report.json").read_text(encoding="utf-8"))
