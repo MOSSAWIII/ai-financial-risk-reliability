@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "G4-BUDGET-OPTION-SYNTHETIC-002",
+  "protocol_ref": "governance/protocols/g4_budget_option_synthetic.json@1dda9a907b4e375264efbf97c8a9b3bb600d7be1",
+  "kind": "SYNTHETIC_STRUCTURAL",
+  "lifecycle_status": "EXECUTED",
+  "registration_timing": "PRE_RESULT_LOCKED",
+  "source_commit": "1dda9a907b4e375264efbf97c8a9b3bb600d7be1",
+  "input_fingerprints": [
+    {"ref": "governance/protocols/g4_budget_option_synthetic.json at source commit", "sha256": "3808b7e5174e3edc9c737c4b0da73cde6052b6ef832de8bd9194cecfcce19d9b"},
+    {"ref": "governance/protocols/g4_budget_option_synthetic.temporal.json at source commit", "sha256": "a49f5a44655e421ad79b0e9e97c59e4b9040e5ccb7b0fe9030b5b07c0f84841a"},
+    {"ref": "governance/phase6/G4_BUDGET_OPTION_LAB_SPEC.md at source commit", "sha256": "be51f10c00b452ad902140b082c0aeab941e5269651b998f6ee3d030283c3e0a"},
+    {"ref": "RL/scripts/g4_budget_option_lab.py at source commit", "sha256": "2c1493f51fa32092d0689e6f451cc4f03f059983f1758f903196388a35077f2d"}
+  ],
+  "output_fingerprints": [
+    {"ref": "governance/phase6/results/g4_budget_option_002.json", "sha256": "81bc30b40e19c307fbaba3419701563b04d4e5cd44f38ca1ce546d56fbecedcf"}
+  ],
+  "checks": {
+    "technical": {"status": "PASS", "evidence_ref": "governance/phase6/results/g4_budget_option_002.json"},
+    "computational_reproduction": {"status": "PASS", "evidence_ref": "governance/phase6/results/g4_budget_option_002.json"},
+    "scientific_interpretation": {"status": "PASS", "evidence_ref": "governance/phase6/G4_BUDGET_OPTION_RESULT.md"}
+  },
+  "findings": [{
+    "claim_id": "G4-BUDGET-OPTION-GAP-002",
+    "contrast_or_question": "Two-decision oracle minus myopic expected log wealth under a scarce turnover budget and delayed winner signal",
+    "original_verdict": "INCONCLUSIVE",
+    "result_type": "INCONCLUSIVE",
+    "evidence_ref": "governance/phase6/results/g4_budget_option_002.json",
+    "interpretation": "Primary gap 0.11279549414534451, but the preregistered budget-0.50 zero-gap control failed with 0.04769271631787428. The positive primary contrast cannot be promoted to a validated mechanism under this protocol."
+  }],
+  "interpretation_scope": "Constructed two-decision synthetic model only; no historical market data, policy performance or RL training",
+  "limitations": [
+    "One preregistered control was based on a false assumption about the per-decision turnover cap.",
+    "Two byte-identical runs used the same local environment and do not constitute external replication."
+  ],
+  "supersedes": []
+}

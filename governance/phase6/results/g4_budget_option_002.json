@@ -1,0 +1,76 @@
+{
+  "controls": {
+    "budget_0_50_gap": 0.04769271631787428,
+    "horizon_one_gap": 0.0,
+    "no_future_opportunity_gap": 0.0,
+    "zero_budget_gap": 0.0
+  },
+  "controls_pass": false,
+  "cost_bps": 10.0,
+  "historical_market_data_used": false,
+  "historical_policy_comparison_performed": false,
+  "initial_actions_differ": true,
+  "initial_budget": 0.25,
+  "initial_weights": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "kind": "SYNTHETIC_STRUCTURAL",
+  "material_gap_threshold": 0.01,
+  "primary": {
+    "gap": 0.11279549414534451,
+    "myopic_expected_log_wealth": 0.004737510255829622,
+    "myopic_initial_action": [
+      0.25,
+      0.0,
+      0.0,
+      0.75
+    ],
+    "myopic_second_actions": {
+      "GLD_WIN": [
+        0.2537313432835821,
+        0.0,
+        0.0,
+        0.746268656716418
+      ],
+      "IEF_WIN": [
+        0.2537313432835821,
+        0.0,
+        0.0,
+        0.746268656716418
+      ]
+    },
+    "oracle_expected_log_wealth": 0.11753300440117413,
+    "oracle_initial_action": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "oracle_second_actions": {
+      "GLD_WIN": [
+        0.0,
+        0.0,
+        0.25,
+        0.75
+      ],
+      "IEF_WIN": [
+        0.0,
+        0.25,
+        0.0,
+        0.75
+      ]
+    }
+  },
+  "protocol_id": "G4-BUDGET-OPTION-SYNTHETIC-002",
+  "rl_training_performed": false,
+  "schema_version": "g4-budget-option-synthetic-1.0",
+  "signal_probability": {
+    "GLD_WIN": 0.5,
+    "IEF_WIN": 0.5
+  },
+  "source_commit": "1dda9a907b4e375264efbf97c8a9b3bb600d7be1",
+  "verdict": "INCONCLUSIVE"
+}
