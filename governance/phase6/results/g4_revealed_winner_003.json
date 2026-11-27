@@ -1,0 +1,78 @@
+{
+  "budget_0_50_diagnostic_gap": 0.0410088082962278,
+  "controls": {
+    "horizon_one_gap": 0.0,
+    "no_future_opportunity_gap": 0.0,
+    "unconstrained_budget_2_cap_1_gap": 0.0,
+    "zero_budget_gap": 0.0
+  },
+  "controls_pass": true,
+  "cost_bps": 10.0,
+  "historical_market_data_used": false,
+  "historical_policy_comparison_performed": false,
+  "initial_actions_differ": true,
+  "initial_budget": 0.25,
+  "initial_weights": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "kind": "SYNTHETIC_STRUCTURAL",
+  "material_gap_threshold": 0.01,
+  "per_decision_cap": 0.25,
+  "primary": {
+    "gap": 0.09281329960573784,
+    "myopic_expected_log_wealth": 0.002246848943377776,
+    "myopic_initial_action": [
+      0.25,
+      0.0,
+      0.0,
+      0.75
+    ],
+    "myopic_second_actions": {
+      "GLD_WIN": [
+        0.2518703241895262,
+        0.0,
+        0.0,
+        0.7481296758104738
+      ],
+      "IEF_WIN": [
+        0.2518703241895262,
+        0.0,
+        0.0,
+        0.7481296758104738
+      ]
+    },
+    "oracle_expected_log_wealth": 0.09506014854911561,
+    "oracle_initial_action": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "oracle_second_actions": {
+      "GLD_WIN": [
+        0.0,
+        0.0,
+        0.25,
+        0.75
+      ],
+      "IEF_WIN": [
+        0.0,
+        0.25,
+        0.0,
+        0.75
+      ]
+    }
+  },
+  "protocol_id": "G4-REVEALED-WINNER-CONSTRAINTS-003",
+  "rl_training_performed": false,
+  "schema_version": "g4-revealed-winner-synthetic-1.0",
+  "signal_probability": {
+    "GLD_WIN": 0.5,
+    "IEF_WIN": 0.5
+  },
+  "source_commit": "5f779d2458702eca628b6b3c735a86baa0dc972d",
+  "verdict": "POSITIVE_MECHANISM"
+}

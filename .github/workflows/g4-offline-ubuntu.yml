@@ -1,0 +1,54 @@
+name: G4.2 frozen offline Ubuntu reproduction
+
+on:
+  push:
+    branches:
+      - research/g4-scientific-reconciliation-phase6
+    paths:
+      - ".github/workflows/g4-offline-ubuntu.yml"
+      - "ci/g4_ubuntu_reproduction.py"
+      - "RL/scripts/g4_transition_builder.py"
+      - "governance/data/g4_causal_snapshot_v1.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Use preinstalled Python 3.12
+        run: python3.12 --version
+      - name: Stage existing historical GitHub artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: g4-source-semantic-audit
+          run-id: 43056556439
+          repository: MOSSAWIII/ai-financial-risk-reliability
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/g4-artifact
+      - name: Rebuild with network namespace removed
+        env:
+          PYTHONNOUSERSITE: "1"
+          PIP_NO_INDEX: "1"
+        run: |
+          set -euo pipefail
+          PYTHON_312="$(command -v python3.12)"
+          sudo -n unshare --net -- "$PYTHON_312" ci/g4_ubuntu_reproduction.py \
+            --artifact-dir "${RUNNER_TEMP}/g4-artifact" \
+            --output "${RUNNER_TEMP}/g4-offline-ubuntu-report.json"
+      - name: Preserve reproduction report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: g4-offline-ubuntu-reproduction
+          path: ${{ runner.temp }}/g4-offline-ubuntu-report.json
+          if-no-files-found: warn
+          retention-days: 30

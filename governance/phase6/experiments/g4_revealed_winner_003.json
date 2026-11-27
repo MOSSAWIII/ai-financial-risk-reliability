@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "G4-REVEALED-WINNER-CONSTRAINTS-003",
+  "protocol_ref": "governance/protocols/g4_revealed_winner_synthetic.json@5f779d2458702eca628b6b3c735a86baa0dc972d",
+  "kind": "SYNTHETIC_STRUCTURAL",
+  "lifecycle_status": "EXECUTED",
+  "registration_timing": "PRE_RESULT_LOCKED",
+  "source_commit": "5f779d2458702eca628b6b3c735a86baa0dc972d",
+  "input_fingerprints": [
+    {"ref": "governance/protocols/g4_revealed_winner_synthetic.json at source commit", "sha256": "4ed7c6c72e826e1c8c447666e65eefa6a421a9512bf6e3c214c99bc324e123c7"},
+    {"ref": "governance/protocols/g4_revealed_winner_synthetic.temporal.json at source commit", "sha256": "05ed5baba58adc9a85a2ad61b17609ff5c9bec75b7579e20f6846eb15fbcef96"},
+    {"ref": "governance/phase6/G4_REVEALED_WINNER_LAB_SPEC.md at source commit", "sha256": "e9f14cfb1b0b7a8287e7eb79d5866d460c62b943d6f61feb053fad1471d7aff2"},
+    {"ref": "RL/scripts/g4_revealed_winner_lab.py at source commit", "sha256": "db7daf98bac112f0e3707fe5e47476965b5e3f4a8a78f33ea7e62c526ec48993"}
+  ],
+  "output_fingerprints": [
+    {"ref": "governance/phase6/results/g4_revealed_winner_003.json", "sha256": "4fc7ad6d5e43bf52f64d97cc6e19266c63a552028f8799aba9a265d7145be64c"}
+  ],
+  "checks": {
+    "technical": {"status": "PASS", "evidence_ref": "governance/phase6/results/g4_revealed_winner_003.json"},
+    "computational_reproduction": {"status": "PASS", "evidence_ref": "governance/phase6/results/g4_revealed_winner_003.json"},
+    "scientific_interpretation": {"status": "PASS", "evidence_ref": "governance/phase6/G4_REVEALED_WINNER_RESULT.md"}
+  },
+  "findings": [{
+    "claim_id": "G4-SYNTHETIC-CONSTRAINED-PLANNING-003",
+    "contrast_or_question": "Two-decision oracle versus myopic expected terminal log wealth under a future winner signal and binding action constraints",
+    "original_verdict": "POSITIVE_MECHANISM",
+    "result_type": "POSITIVE",
+    "evidence_ref": "governance/phase6/results/g4_revealed_winner_003.json",
+    "interpretation": "The prespecified gap is 0.09281329960573784 (>0.01), initial actions differ and all four controls are zero. This proves a structural possibility in a constructed model only; the scenario follows an inconclusive prior design and is not independent confirmation."
+  }],
+  "interpretation_scope": "One constructed two-decision model; no empirical G4 transitions, historical performance or RL training",
+  "limitations": [
+    "Design was informed by the failed 0.50-budget control of experiment 002.",
+    "The control removes cumulative budget and per-decision cap jointly, so separate causal contributions are not identified.",
+    "Repeated byte-identical execution used the same Windows Python environment; no external replication."
+  ],
+  "supersedes": ["G4-BUDGET-OPTION-SYNTHETIC-002"]
+}
