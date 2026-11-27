@@ -90,16 +90,17 @@ def validate_rows(
 def run(archive: Path, *, source_mode: str = "canonical", store_root: Path | None = None) -> dict[str, Any]:
     check_dependencies()
     check_frozen()
-    check_snapshot(G4_BASE, [
-        "RL/scripts/g4_source_semantic_audit.py", "RL/scripts/g4_transition_builder.py",
-        "RL/configs/g4_transition_protocol.json", "RL/results/g4_problem_redesign/transition_build_report.json",
-    ])
+    frozen_code = [
+        "RL/scripts/g4_transition_builder.py", "RL/configs/g4_transition_protocol.json",
+        "RL/results/g4_problem_redesign/transition_build_report.json",
+    ]
+    if source_mode == "raw-audit":
+        frozen_code.append("RL/scripts/g4_source_semantic_audit.py")
+    check_snapshot(G4_BASE, frozen_code)
     preflight_archive(archive)
     sys.path.insert(0, str(ROOT / "RL/scripts"))
-    from g4_source_semantic_audit import canonical_document
     from g4_transition_builder import run_paths
 
-    records = manifest_records()
     report: dict[str, Any] = {
         "schema_version": "g4-local-reproduction-1.0",
         "checked_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -126,6 +127,9 @@ def run(archive: Path, *, source_mode: str = "canonical", store_root: Path | Non
                 canonical[asset] = path.read_bytes()
                 report["source_results"][asset] = {"status": "MATCH", "causal_sha256": digest, "causal_matches_frozen": True}
     elif source_mode == "raw-audit":
+        from g4_source_semantic_audit import canonical_document
+
+        records = manifest_records()
         for asset, identifier in SOURCE_IDS.items():
             entry = records[identifier]
             inspected = inspect_entry(archive, entry)
