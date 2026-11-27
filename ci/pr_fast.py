@@ -20,6 +20,7 @@ GOVERNANCE_BASE = "b5f1f5ea98dc2630a6122e3f96002f279e9386f8"
 PILOTS_BASE = "b7438a8b2eb5d576d512854d827ba0ed8aed8283"
 TEMPORAL_AUDIT_BASE = "a19d9afb321d29842be76bab61f7b03afa2658a9"
 G4_LAB_BASE = "c89259b9e8db34a5dcf8e15e79e8129d71589dea"
+LOCAL_DATA_BASE = "0dee95a322c207b3b8fa455abc98210deebab788"
 
 # Explicitly excludes empirical data audits, readiness reconstruction, historical
 # comparisons, and the historical G4.1 gate that is superseded by G4.2.
@@ -117,17 +118,21 @@ def check_frozen() -> None:
             "governance/phase6/results/g4_oracle_myopic_001.json",
         },
     )
-    if not research or not governance or not pilots or not temporal_audit or len(g4_lab) != 5:
+    local_data = frozen_paths(
+        LOCAL_DATA_BASE, lambda path: path == "governance/data/g4_causal_snapshot_v1.json"
+    )
+    if not research or not governance or not pilots or not temporal_audit or len(g4_lab) != 5 or len(local_data) != 1:
         fail("frozen snapshots are unexpectedly empty")
     check_snapshot(G4_BASE, research)
     check_snapshot(GOVERNANCE_BASE, governance)
     check_snapshot(PILOTS_BASE, pilots)
     check_snapshot(TEMPORAL_AUDIT_BASE, temporal_audit)
     check_snapshot(G4_LAB_BASE, g4_lab)
+    check_snapshot(LOCAL_DATA_BASE, local_data)
     print(
         f"Frozen blobs: {len(research)} research, {len(governance)} governance, "
         f"{len(pilots)} pilot records, {len(temporal_audit)} temporal audit, "
-        f"{len(g4_lab)} G4 lab records"
+        f"{len(g4_lab)} G4 lab records, {len(local_data)} local data snapshot"
     )
 
 
