@@ -7,3 +7,7 @@ Le manifeste G4 contient **55 entrées** : 49 ont leurs octets locaux attendus, 
 La projection causale G4.2 possède un snapshot distinct : les objets SPY et BIL sont présents et identiques sur `C:` et `D:`. Les objets IEF et GLD manquent encore. Le gate G4 lit **ces objets locaux par défaut** ; l'audit du fournisseur brut est une opération séparée. Aucun fournisseur externe n'est consulté par le calcul. Le stockage est donc opérationnel pour les données présentes, mais la couverture G4.2 n'est pas complète.
 
 Ces chiffres décrivent l'état local observé à cette date, pas une garantie perpétuelle. Tout futur calcul doit résoudre les IDs et revérifier les SHA-256. La récupération des deux objets causaux IEF/GLD doit conserver leur provenance et leurs empreintes gelées ; une version différente constitue un nouveau snapshot, non une substitution silencieuse.
+
+## Statut de succession documentaire — récupération ultérieure le 27 novembre 2026
+
+La couverture G4.2 décrite ci-dessus était incomplète au moment de ce relevé. Le document successeur [G4_ARTIFACT_RECOVERY_2026-11-27.md](../phase6/G4_ARTIFACT_RECOVERY_2026-11-27.md) consigne la récupération vérifiée des quatre tranches causales et des deux artefacts historiques. Le manifeste des sources brutes G4.1 reste incomplet.

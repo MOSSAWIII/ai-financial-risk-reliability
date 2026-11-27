@@ -21,3 +21,7 @@ La branche `research/g4-problem-redesign` est retrouvée localement à `ce73b12a
 ## Condition de levée du blocage local
 
 Pour reproduire **G4.2**, retrouver les deux tranches causales IEF/GLD exactes, les installer dans le stockage local par empreinte, puis lancer le gate sans réseau et à données montées en lecture seule. Les réponses Yahoo brutes ne sont pas une dépendance du calcul G4.2. Pour refaire **G4.1**, retrouver en plus les deux fichiers de distributions et les réponses brutes du millésime, ou déclarer un nouvel audit sur un nouveau millésime. Une source nouvellement acquise ne remplace pas automatiquement les octets de novembre 2026. Aucune comparaison historique de politiques, formation RL ou réécriture de G3A/G4.2 n'est autorisée par ce document.
+
+## Statut de succession documentaire — récupération ultérieure le 27 novembre 2026
+
+Les constats de manque ci-dessus décrivent l'état avant récupération. Le document successeur [G4_ARTIFACT_RECOVERY_2026-11-27.md](G4_ARTIFACT_RECOVERY_2026-11-27.md) établit la récupération exacte des quatre objets causaux et du JSONL historique, ainsi que la limite du recalcul local Windows. Les conclusions historiques ne sont pas réécrites.
