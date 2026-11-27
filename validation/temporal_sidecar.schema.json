@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ai-financial-risk-reliability:temporal-sidecar:v1",
+  "title": "Prospective temporal evidence for a new protocol",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "protocol_id", "cases"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "protocol_id": { "type": "string", "minLength": 1 },
+    "cases": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/case" } }
+  },
+  "$defs": {
+    "instant": { "type": "string", "format": "date-time" },
+    "case": {
+      "type": "object", "additionalProperties": false,
+      "required": ["case_id", "decision_at", "information_cutoff_at", "outcome_start_at", "outcome_end_at", "features", "training_labels", "cash_flows"],
+      "properties": {
+        "case_id": { "type": "string", "minLength": 1 },
+        "decision_at": { "$ref": "#/$defs/instant" },
+        "information_cutoff_at": { "$ref": "#/$defs/instant" },
+        "outcome_start_at": { "$ref": "#/$defs/instant" },
+        "outcome_end_at": { "$ref": "#/$defs/instant" },
+        "order_sealed_at": { "$ref": "#/$defs/instant" },
+        "execution_at": { "$ref": "#/$defs/instant" },
+        "settlement_at": { "$ref": "#/$defs/instant" },
+        "features": { "type": "array", "items": { "$ref": "#/$defs/feature" } },
+        "training_labels": { "type": "array", "items": { "$ref": "#/$defs/label" } },
+        "cash_flows": { "type": "array", "items": { "$ref": "#/$defs/cash_flow" } }
+      }
+    },
+    "feature": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "observed_through_at", "published_at", "acquired_at", "available_at"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "observed_through_at": { "$ref": "#/$defs/instant" },
+        "published_at": { "$ref": "#/$defs/instant" },
+        "acquired_at": { "$ref": "#/$defs/instant" },
+        "available_at": { "$ref": "#/$defs/instant" }
+      }
+    },
+    "label": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "outcome_end_at", "available_at"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "outcome_end_at": { "$ref": "#/$defs/instant" },
+        "available_at": { "$ref": "#/$defs/instant" }
+      }
+    },
+    "cash_flow": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "ex_date_at", "credited_at", "amount_available_at", "state_treatment"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "ex_date_at": { "$ref": "#/$defs/instant" },
+        "credited_at": { "oneOf": [{ "$ref": "#/$defs/instant" }, { "type": "null" }] },
+        "amount_available_at": { "oneOf": [{ "$ref": "#/$defs/instant" }, { "type": "null" }] },
+        "state_treatment": { "enum": ["EXCLUDED", "KNOWN_RECEIVABLE", "SETTLED_CASH"] }
+      }
+    }
+  }
+}

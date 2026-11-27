@@ -1,0 +1,66 @@
+{
+  "audit_date": "2026-11-27",
+  "checks": {
+    "c2_2024_2025": {
+      "close_proxy_not_archived_pit_rows": 52,
+      "date_order_pass": 52,
+      "intraday_open_order_unverifiable": 52,
+      "limits": [
+        "The grid gives an open date but no open timestamp; same-day order cannot be proven from this CSV alone.",
+        "Historical vendor availability at the decision time is not established by date order."
+      ],
+      "rows": 52,
+      "source": "RL/docs/grille_documentaire_c2_2024_2025.csv",
+      "status": "PARTIAL_ORDER_ONLY"
+    },
+    "c2_2025_2026": {
+      "blocking_cycle": 47,
+      "blocking_date": "2026-04-20",
+      "date_order_pass": 52,
+      "intraday_open_order_unverifiable": 52,
+      "limits": [
+        "The grid gives an open date but no open timestamp; same-day order cannot be proven from this CSV alone.",
+        "Historical vendor availability at the decision time is not established by date order."
+      ],
+      "rows": 52,
+      "source": "RL/docs/grille_documentaire_c2_2025_2026.csv",
+      "status": "PARTIAL_ORDER_ONLY"
+    },
+    "forecast_alert_protocol": {
+      "declared_rule": "A forecast error at t matures after five future sessions; future RV5 and episode labels cannot enter a signal at t.",
+      "limits": [
+        "No per-origin feature-availability table is part of this audit.",
+        "The already examined 2016-2019 period is not turned into a fresh holdout."
+      ],
+      "source": "docs/PROTOCOLE_RECONNAISSANCE_RISQUE_SOUS_ESTIMATION.md",
+      "status": "DECLARATION_ONLY"
+    },
+    "g3a_outputs": {
+      "limits": [
+        "Published CSV chronology does not independently reconstruct the training samples or prove raw-source point-in-time availability.",
+        "This audit does not rerun G3A or change its scientific conclusion."
+      ],
+      "policy_rows_checked": 138,
+      "sources": [
+        "RL/results/g3_learning_value/model_estimates.csv",
+        "RL/results/g3_learning_value/policy_decisions.csv"
+      ],
+      "status": "PASS_OUTPUT_CHRONOLOGY_ONLY",
+      "training_rows_checked": 46
+    },
+    "g4_2_transition_protocol": {
+      "limits": [
+        "The 959-row JSONL is excluded from Git and not available here for a per-transition retrospective audit.",
+        "The recorded synthetic causal tests and independent CI runs remain historical evidence, not tests rerun by this audit."
+      ],
+      "source": "RL/configs/g4_transition_protocol.json",
+      "status": "DECLARATION_AND_FROZEN_REPORT_ONLY",
+      "transition_rows_reported": 959
+    }
+  },
+  "experiments_reexecuted": false,
+  "frozen_source_commit": "ce73b12aa06012c99e2eeae20e5d72cf17c70033",
+  "historical_protocols_modified": false,
+  "method": "Read frozen CSV, JSON and protocol text; apply shared temporal comparisons only where timestamp precision permits.",
+  "schema_version": "legacy-temporal-audit-1.0"
+}

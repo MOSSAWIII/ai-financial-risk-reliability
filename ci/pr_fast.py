@@ -31,6 +31,7 @@ SYNTHETIC_TESTS = (
     "RL/tests/test_g3_learning_value.py",
     "RL/tests/test_g4_transition_builder.py",
     "RL/tests/test_g4_source_semantic_audit.py",
+    "validation/tests/test_temporal.py",
 )
 
 FROZEN_PREFIXES = (
@@ -239,7 +240,19 @@ def validate_schemas() -> None:
         pass
     else:
         fail("experiment schema accepted empty findings")
-    print("Schemas: Draft 2020-12 valid; synthetic positive and negative cases checked")
+    temporal_schema = json.loads(
+        (ROOT / "validation" / "temporal_sidecar.schema.json").read_text(encoding="utf-8")
+    )
+    Draft202012Validator.check_schema(temporal_schema)
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from validation.protocol_gate import scan_new_protocols
+
+    count = scan_new_protocols()
+    print(
+        "Schemas: Draft 2020-12 valid; synthetic positive and negative cases checked; "
+        f"{count} new protocols passed the temporal gate"
+    )
 
 
 def run_synthetic_tests() -> None:
