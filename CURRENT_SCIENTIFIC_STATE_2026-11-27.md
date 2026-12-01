@@ -1,5 +1,7 @@
 # Carte de l'état scientifique courant — 27 novembre 2026
 
+**Dernière vérification :** 1er décembre 2026. Les jalons scientifiques décrits ci-dessous datent du 27 novembre ; aucun résultat nouveau n'a été imputé lors de cette vérification.
+
 **Portée :** vue datée des deux études dans la branche `research/g4-scientific-reconciliation-phase6`. Cette carte est la **porte d'entrée de l'état courant**, pas un nouveau protocole ni une correction des résultats historiques. Pour toute affirmation passée, le protocole, le résultat et le commit cités restent autoritatifs. Les registres de gouvernance v1, les README, le handover et les branches `main`/`research-overview` sont des vues datées ; certaines phrases historiquement exactes y sont désormais dépassées. Une succession documentaire ajoute un lien et une date sans réécrire ces témoins.
 
 ## Étude I — fiabilité des prévisions de risque
@@ -31,6 +33,16 @@
 - La validité technique d'un calcul, sa reproductibilité octet pour octet et la validité scientifique de son interprétation restent trois assertions indépendantes. Aucun résultat positif rétrospectif, synthétique ou techniquement reproductible n'autorise à lui seul une conclusion de profitabilité, de généralisation ou de nécessité du RL.
 
 ## Hiérarchie documentaire et statuts de succession
+
+### Accès aux documents de preuve et de succession
+
+| Domaine | Documents à consulter |
+|---|---|
+| Étude I | [Protocole des alertes](docs/PROTOCOLE_RECONNAISSANCE_RISQUE_SOUS_ESTIMATION.md) · [Runner de reproduction](ci/PHASE5_REPRODUCTION.md) · [Registre des conclusions](governance/REGISTRE_CONCLUSIONS.md) |
+| C1–C2 et G3A | [Reproductions pilotes](governance/pilots/README.md) · [Validation G3A](RL/docs/VALIDATION_G3A_CANONIQUE.md) |
+| G4.2 | [Récupération des artefacts](governance/phase6/G4_ARTIFACT_RECOVERY_2026-11-27.md) → [Reproduction exacte Ubuntu](governance/phase6/G4_OFFLINE_UBUNTU_REPRODUCTION_2026-11-27.md) |
+| Laboratoires G4 distincts | [001 : négatif](governance/phase6/G4_ORACLE_MYOPIC_RESULT.md) · [002 : inconclusif](governance/phase6/G4_BUDGET_OPTION_RESULT.md) · [003 : positif structurel](governance/phase6/G4_REVEALED_WINNER_RESULT.md) |
+| Données | [Contrat local](governance/data/LOCAL_DATA_CONTRACT.md) · [Snapshot causal G4.2](governance/data/g4_causal_snapshot_v1.json) |
 
 1. **État courant au 27 novembre 2026 :** cette carte et les notices successeurs G4 datées. Elle devra recevoir une nouvelle version datée après tout jalon substantiel ; l'ancienne version restera consultable.
 2. **Vérités historiques :** protocole, résultat et commit de chaque jalon gelé ; jamais corrigés en place. `governance/REGISTRE_EXPERIENCES.md` et `REGISTRE_CONCLUSIONS.md` sont des inventaires rétrospectifs **de phase 1**, pas des vues automatiquement mises à jour des laboratoires 001–003 ou de la récupération G4.2.
